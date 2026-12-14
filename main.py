@@ -7,8 +7,8 @@ LINE = (
 
 
 def main():
-    if not 1 <= len(LINE) <= 120:
-        raise ValueError("entry line must be 1-120 characters")
+    if not 1 <= len(LINE) <= 120 or LINE != LINE.strip() or "\n" in LINE:
+        raise ValueError("entry must be one trimmed line of 1-120 characters")
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as handle:
